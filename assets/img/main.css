@@ -1,0 +1,73 @@
+/* Animation d'apparition */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+/* Amélioration des focus states pour l'accessibilité */
+*:focus {
+  outline: 2px solid #ef4444;
+  outline-offset: 2px;
+}
+
+/* Style pour les champs invalides */
+
+/* Style pour les champs invalides, mais seulement après interaction */
+input:invalid:not(:placeholder-shown),
+select:invalid:not(:placeholder-shown),
+textarea:invalid:not(:placeholder-shown) {
+  border-color: #ef4444; /* Rouge */
+}
+/* Réinitialiser la bordure par défaut pour les champs non encore touchés */
+input:not(:focus):not(:placeholder-shown):invalid,
+select:not(:focus):not(:placeholder-shown):invalid,
+textarea:not(:focus):not(:placeholder-shown):invalid {
+  border-color: inherit;
+}
+
+/* Hover states améliorés */
+.hover\:scale-105:hover {
+  transform: scale(1.05);
+}
+
+/* Transitions fluides */
+* {
+  transition-property: color, background-color, border-color,
+    text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter,
+    backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+body {
+  font-family: "Satoshi", sans-serif;
+}
+
+/* Configuration Tailwind personnalisée */
+.primary-red {
+  background-color: #ef4444;
+}
+
+.dark-text {
+  color: #1f2937;
+}
+
+/* Défilement fluide */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Offset pour le header fixe */
+section[id] {
+  scroll-margin-top: 80px;
+}
